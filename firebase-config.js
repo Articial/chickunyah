@@ -7,11 +7,12 @@ import { getDatabase, ref, push, onValue, update } from "https://www.gstatic.com
 const firebaseConfig = {
     apiKey: "AIzaSyD9fzU4LlnC1HM9f92BPheE_DaUCYzpRNM",
     authDomain: "chickunyah.firebaseapp.com",
-    databaseURL: "https://chickunyah-default-rtdb.firebaseio.com",
     projectId: "chickunyah",
-    storageBucket: "chickunyah.appspot.com",
-    messagingSenderId: "SENDER_ID_OPTIONAL",
-    appId: "APP_ID_OPTIONAL"
+    storageBucket: "chickunyah.firebasestorage.app",
+    messagingSenderId: "214130441312",
+    appId: "1:214130441312:web:42affd07c36195e1155705",
+    measurementId: "G-198NQ4Z8HM",
+    databaseURL: "https://chickunyah-default-rtdb.firebaseio.com" // Default for US Central
 };
 
 // Initialize Firebase
