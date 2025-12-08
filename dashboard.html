@@ -127,22 +127,30 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
-    <script>
+    <script type="module">
+        import { db, ref, onValue, update } from './firebase-config.js';
+
         // Dashboard specific logic
         document.addEventListener('DOMContentLoaded', () => {
-            renderDashboard();
+            const ordersRef = ref(db, 'orders');
 
-            // Listen for storage changes (new orders from other tabs)
-            window.addEventListener('storage', (e) => {
-                if (e.key === 'chickunyah_orders') {
-                    renderDashboard();
+            // Listen for real-time updates
+            onValue(ordersRef, (snapshot) => {
+                const data = snapshot.val();
+                const orders = [];
+                if (data) {
+                    Object.keys(data).forEach(key => {
+                        orders.push({
+                            ...data[key],
+                            firebaseKey: key
+                        });
+                    });
                 }
+                renderDashboard(orders);
             });
         });
 
-        function renderDashboard() {
-            const orders = JSON.parse(localStorage.getItem('chickunyah_orders') || '[]');
+        function renderDashboard(orders) {
             const container = document.getElementById('ordersList');
 
             document.getElementById('totalOrders').innerText = orders.length;
@@ -153,7 +161,10 @@
                 return;
             }
 
-            container.innerHTML = orders.map((order, index) => `
+            // Sort by timestamp descending
+            orders.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            container.innerHTML = orders.map((order) => `
                 <div class="order-card">
                     <div class="order-info">
                         <h4>${order.name} <span class="status-badge status-${order.status}">${order.status === 'pending' ? 'Baru' : 'Selesai'}</span></h4>
@@ -168,26 +179,18 @@
                     </div>
                     <div class="actions">
                         ${order.status === 'pending' ?
-                    `<button onclick="updateStatus(${index}, 'done')" class="btn-action">✅ Selesai</button>` :
-                    `<button onclick="updateStatus(${index}, 'pending')" class="btn-action" style="background:#ccc">↩️ Batal</button>`
+                    `<button onclick="window.updateStatus('${order.firebaseKey}', 'done')" class="btn-action">✅ Selesai</button>` :
+                    `<button onclick="window.updateStatus('${order.firebaseKey}', 'pending')" class="btn-action" style="background:#ccc">↩️ Batal</button>`
                 }
                     </div>
                 </div>
-            `).reverse().join('');
+            `).join('');
         }
 
-        window.updateStatus = function (index, status) {
-            const orders = JSON.parse(localStorage.getItem('chickunyah_orders') || '[]');
-            // Because we reversed the display, we need to find the correct index in the original array
-            // Actually, let's just reverse the array for display but keep index consistent? 
-            // Simpler: just use the index from the original array but be careful.
-            // Wait, the map above reverses the display string but the index passed is from the original array order? No.
-            // Let's fix the logic.
-
-            // Better logic:
-            orders[index].status = status;
-            localStorage.setItem('chickunyah_orders', JSON.stringify(orders));
-            renderDashboard();
+        window.updateStatus = function (key, status) {
+            const updates = {};
+            updates['/orders/' + key + '/status'] = status;
+            update(ref(db), updates);
         };
     </script>
 </body>

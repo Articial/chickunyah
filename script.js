@@ -1,3 +1,5 @@
+import { db, ref, push } from './firebase-config.js';
+
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('orderForm');
 
@@ -17,28 +19,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 status: 'pending' // pending, done
             };
 
-            // Save to localStorage
-            const existingOrders = JSON.parse(localStorage.getItem('chickunyah_orders') || '[]');
-            existingOrders.push(order);
-            localStorage.setItem('chickunyah_orders', JSON.stringify(existingOrders));
+            // Save to Firebase
+            const ordersRef = ref(db, 'orders');
+            push(ordersRef, order)
+                .then(() => {
+                    // Show success feedback
+                    const btn = form.querySelector('.btn-submit');
+                    const originalText = btn.innerText;
 
-            // Show success feedback
-            const btn = form.querySelector('.btn-submit');
-            const originalText = btn.innerText;
+                    btn.innerText = 'Pesanan Terkirim! 🎉';
+                    btn.style.backgroundColor = '#4CAF50';
 
-            btn.innerText = 'Pesanan Terkirim! 🎉';
-            btn.style.backgroundColor = '#4CAF50';
+                    // Reset form
+                    form.reset();
 
-            // Reset form
-            form.reset();
+                    // Reset button after 3 seconds
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                        btn.style.backgroundColor = '';
+                    }, 3000);
 
-            // Reset button after 3 seconds
-            setTimeout(() => {
-                btn.innerText = originalText;
-                btn.style.backgroundColor = '';
-            }, 3000);
-
-            alert(`Terima kasih ${order.name}! Pesananmu sudah kami terima. Ditunggu ya! 🍗`);
+                    alert(`Terima kasih ${order.name}! Pesananmu sudah kami terima. Ditunggu ya! 🍗`);
+                })
+                .catch((error) => {
+                    console.error("Error adding document: ", error);
+                    alert("Maaf, terjadi kesalahan saat mengirim pesanan. Silakan coba lagi.");
+                });
         });
     }
 });
