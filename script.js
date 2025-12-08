@@ -12,7 +12,7 @@ if (form) {
             id: Date.now(),
             timestamp: new Date().toISOString(),
             name: formData.get('name'),
-            whatsapp: formData.get('whatsapp'),
+            quantity: formData.get('quantity'),
             delivery: formData.get('delivery'),
             flavor: formData.get('flavor'),
             status: 'pending' // pending, done
