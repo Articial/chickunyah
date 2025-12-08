@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Chickunyah - Dakganjeong Paling Gemoy!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Quicksand:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">🐔 Chickunyah</div>
+        <a href="index.html" class="btn-nav">Kembali ke Beranda</a>
+    </nav>
+
+    <main class="order-section" style="margin-top: 0; padding-top: 40px;">
+        <div class="container">
+            <h2 class="section-title">Form Pemesanan</h2>
+            <p class="subtitle">Isi data di bawah ini ya!</p>
+
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="name">Nama Kamu</label>
+                    <input type="text" id="name" name="name" placeholder="Contoh: Budi Gemoy" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp">Nomor WhatsApp</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="0812xxxx" required>
+                </div>
+
+                <div class="customization-group">
+                    <h3>Pilih Menu</h3>
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="flavor" value="Spicy" checked>
+                            <div class="card-content">
+                                <span class="emoji">🌶️</span>
+                                <span class="label">Spicy</span>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="flavor" value="Non Spicy">
+                            <div class="card-content">
+                                <span class="emoji">🍗</span>
+                                <span class="label">Non Spicy</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="customization-group">
+                    <h3>Opsi Pengambilan</h3>
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="delivery" value="MBTI Week" checked>
+                            <div class="card-content">
+                                <span class="emoji">🏫</span>
+                                <span class="label">MBTI Week</span>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="delivery" value="Diantar">
+                            <div class="card-content">
+                                <span class="emoji">🛵</span>
+                                <span class="label">Diantar</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Kirim Pesanan! 🚀</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024 Chickunyah. Dibuat dengan 💖 dan 🍗.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
